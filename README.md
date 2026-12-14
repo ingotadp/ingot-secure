@@ -15,9 +15,38 @@
 
 <div align="justify">
 
-> Pre-merge governance, vulnerability scanning, and Policy-as-Code engine for IngotADP.   
+> Pre-merge governance, vulnerability scanning, and Policy-as-Code engine for [**IngotADP**](https://github.com/ingotadp).   
 
 </div>
+
+## Overview
+
+<div align="justify">
+
+`ingot-secure` is the Policy-as-Code and supply chain governance spoke of the IngotADP platform. It centralises Open Policy Agent (OPA) / Conftest Rego rules, unit test suites, and secret-detection configurations (`.gitleaks.toml`) into a versioned reusable GitHub Actions workflow (`reusable-security-gate.yml`). Every pull request across [`ingot-core`](https://github.com/ingotadp/ingot-core) and all downstream spokes must pass this gate before merging to `main`.   
+
+</div>
+
+## Repository Structure
+
+```text
+ingot-secure/
+├── .github/workflows/
+│   ├── policy-ci.yml               # Validates Rego formatting and executes OPA unit test suites
+│   └── reusable-security-gate.yml  # Organisation-wide reusable pre-merge governance workflow
+├── policies/
+│   ├── containers/                 # Dockerfile security rules and tests (dockerfile_security.rego)
+│   ├── github-actions/             # Workflow permission and pinning rules (workflow_security.rego)
+│   └── terraform/                  # WIF and IAM least-privilege policies (wif_iam_security.rego)
+└── .gitleaks.toml                  # Custom secret-scanning configuration and allowlists
+```
+
+## CI/CD & Governance Workflows
+
+| Workflow | Trigger | Purpose |
+| :--- | :--- | :--- |
+| `policy-ci.yml` | Pull Request / Push | Runs `opa fmt --fail` and `opa test` across all container, GitHub Actions, and Terraform Rego policy suites, alongside the reusable security gate. |
+| `reusable-security-gate.yml` | `workflow_call` | Enforces Gitleaks secret scanning, Trivy misconfiguration checks, and OPA/Conftest policy evaluation across all IngotADP repositories. |
 
 # Licence
 
