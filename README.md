@@ -10,6 +10,9 @@
 
 # Ingot - Secure
 
+[![CI](https://github.com/ingotadp/ingot-secure/actions/workflows/policy-ci.yml/badge.svg)](https://github.com/ingotadp/ingot-secure/actions/workflows/policy-ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/Licence-MIT-green.svg)](https://github.com/ingotadp/ingot-secure/blob/main/LICENSE)
+
 <div align="justify">
 
 > Pre-merge governance, vulnerability scanning, and Policy-as-Code engine for IngotADP.   
