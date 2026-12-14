@@ -80,7 +80,7 @@ secring.*
 *.gpg
 *.asc
 
-# Google Cloud Platform & Service Account keys (Zero-Trust enforcement)
+# Google Cloud & Service Account keys (Zero-Trust enforcement)
 *credentials*.json
 *service-account*.json
 *-key.json
